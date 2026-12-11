@@ -608,12 +608,12 @@
         <span id="nav-org-name">臺南市防災士協會</span>
       </div>
       <nav>
-        <button class="nav-btn active" data-target="home" onclick="switchTab('home')">首頁</button>
-        <button class="nav-btn" data-target="about" onclick="switchTab('about')">有關協會</button>
-        <button class="nav-btn" data-target="activities" onclick="switchTab('activities')">協會活動</button>
-        <button class="nav-btn" data-target="join" onclick="switchTab('join')">入會方法</button>
-        <button class="nav-btn" data-target="contact" onclick="switchTab('contact')">聯絡我們</button>
-        <button class="nav-btn" data-target="links" onclick="switchTab('links')">相關連結</button>
+        <button type="button" class="nav-btn active" data-target="home">首頁</button>
+        <button type="button" class="nav-btn" data-target="about">有關協會</button>
+        <button type="button" class="nav-btn" data-target="activities">協會活動</button>
+        <button type="button" class="nav-btn" data-target="join">入會方法</button>
+        <button type="button" class="nav-btn" data-target="contact">聯絡我們</button>
+        <button type="button" class="nav-btn" data-target="links">相關連結</button>
       </nav>
     </div>
   </header>
@@ -896,12 +896,34 @@
 
   // 導覽列分頁切換功能
   function switchTab(tabId) {
-    document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
-    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-    document.getElementById("page-" + tabId).classList.add("active");
-    document.querySelector(`.nav-btn[data-target="${tabId}"]`).classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+   document.querySelectorAll(".page-section").forEach(function(sec) {
+     sec.classList.remove("active");
+   });
+ 
+   document.querySelectorAll(".nav-btn").forEach(function(btn) {
+     btn.classList.remove("active");
+   });
+ 
+   var page = document.getElementById("page-" + tabId);
+   var button = document.querySelector(
+     '.nav-btn[data-target="' + tabId + '"]'
+   );
+ 
+   if (page && button) {
+     page.classList.add("active");
+     button.classList.add("active");
+   }
+
+  window.scrollTo(0, 0);
   }
+
+document.querySelector("nav").addEventListener("click", function(e) {
+  var button = e.target.closest(".nav-btn");
+
+  if (button) {
+    switchTab(button.getAttribute("data-target"));
+  }
+});
 
   // 1. 渲染首頁
   document.getElementById("nav-org-name").textContent = SITE_CONFIG.orgName;
