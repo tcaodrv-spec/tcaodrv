@@ -657,10 +657,10 @@
       <div class="sub-section-title">協會章程</div>
       <div class="bylaw-box">
         <div>
-          <strong style="font-size:17px; color:var(--primary);">本會組織章程全文（PDF 檔案）</strong>
+          <strong style="font-size:17px; color:var(--primary);">本會組織章程全文 </strong>
           <p style="font-size:14px; color:var(--text-muted); margin-top:4px;">點擊右側按鈕將開啟 Google 雲端硬碟檢視或下載完整章程。</p>
         </div>
-        <a id="bylaw-pdf-link" href="#" target="_blank" rel="noopener" class="btn-primary">📄 檢視協會章程 (Google 雲端 PDF)</a>
+        <a id="bylaw-pdf-link" href="#" target="_blank" rel="noopener" class="btn-primary">📄 檢視協會章程 </a>
       </div>
 
       <!-- 組織歷史（可自行新增） -->
@@ -694,8 +694,8 @@
 
       <!-- 線上報名與紙本下載按鈕 -->
       <div class="apply-actions">
-        <a id="join-google-form" href="#" target="_blank" rel="noopener" class="btn-primary">📝 線上入會報名（Google 表單）</a>
-        <a id="join-paper-pdf" href="#" target="_blank" rel="noopener" class="btn-outline">📥 入會申請紙本表單下載（Google PDF）</a>
+        <a id="join-google-form" href="#" target="_blank" rel="noopener" class="btn-primary">📝 入會申請「線上表單」報名 </a>
+        <a id="join-paper-pdf" href="#" target="_blank" rel="noopener" class="btn-outline">📥 入會申請「紙本表單」下載 </a>
       </div>
 
       <!-- 三種會員類型介紹 -->
@@ -711,7 +711,7 @@
         <div class="contact-card" style="display:flex; flex-direction:column; justify-content:center; background:#f0fdfa; border-color:#99f6e4;">
           <h3 style="color:var(--primary); margin-bottom:10px;">會務諮詢與合作聯繫</h3>
           <p style="color:var(--text-muted); font-size:15px;">
-            若您對入會申請、學術研討會合作、防災技術諮詢或課程報名有任何疑問，歡迎於上班時間來電或透過電子郵件與本會秘書處聯繫，我們將竭誠為您服務。
+            若您對入會申請、學術研討會合作、防災技術諮詢或課程報名有任何疑問，歡迎聯繫本協會。
           </p>
         </div>
       </div>
@@ -740,14 +740,15 @@
    * ============================================================================
    */
   const SITE_CONFIG = {
-    orgName: "臺灣防災與韌性相關協會", // ◀ 修改協會名稱
+    orgName: "臺南市防災士協會", // ◀ 修改協會名稱
 
     // ==================== 【1. 首頁設定：一張大圖 + 一段文字】 ====================
     home: {
       // ▼▼▼【更換首頁大圖】把首頁橫幅大圖網址貼在下方雙引號內 ▼▼▼
-      heroImage: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
-      heroTitle: "凝聚防災科技能量，打造永續韌性家園",
-      heroDescription: "面對全球氣候變遷與複合式天然災害挑戰，本會匯聚產、官、學、研各界專業人才，致力於推動防災科技研發、智慧監測預警、社區自主防災教育及跨領域實務交流，期許成為提升臺灣社會防災韌性的重要橋樑。"
+      heroImage: "https://lh3.googleusercontent.com/d/17XVL5x0LFy3sZ5YH4VbqfcWllteDos3r",
+      heroTitle: "凝聚防災能量，打造永續韌性家園",
+      heroDescription: "本會為依法設立，非以營利為目的之公益性社會團體，以推動全民自主性參與防救災工作，廣泛建立民眾自助、互助之防災意識，使自主防災機制永續運作並提升社區韌性為宗旨。
+"
     },
 
     // ==================== 【2. 有關協會設定】 ====================
@@ -755,38 +756,38 @@
       // 2-1 理事長介紹（可貼入約 500 字致詞）
       president: {
         // ▼▼▼【更換理事長照片】把理事長大頭照網址貼在下方雙引號內 ▼▼▼
-        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
-        name: "王大明 教授",
-        role: "第〇屆 理事長",
+        image: "https://lh3.googleusercontent.com/d/1K0JDPT6A8cZDidkYSfT3Vi1WN1Ye8-OA",
+        name: "侯俊彥 先生",
+        role: "第一屆 理事長",
         // ▼▼▼【理事長 500 字的話】直接把 500 字文稿貼在下方雙引號內（換行可直接按 Enter） ▼▼▼
-        speech: `各位會員先進、產官學界夥伴以及關心防災工作的朋友們，大家好：
+        speech: `各為防災先進同人大家好：
 
-極端氣候已成為全球共同面對的嚴峻考驗，從短延時強降雨引發的坡地災害、都市淹水，到複合型地震與基礎設施衝擊，每一次災害都在提醒我們「事前減災與整備」遠比事後搶救更為關鍵。本會成立的初衷，正是希望打破學術研究與第一線實務應用之間的藩籬，建立一個開放、專業且具行動力的交流平台。
-
-過去幾年來，感謝全體理監事與會員夥伴的無私奉獻，我們不僅持續舉辦技術研討會與實務工作坊，更深入高風險社區協助建立自主防災機制，將最新的遙測技術、水文預警與空間資訊工具轉化為在地可操作的防災能量。
-
-展望未來，協會將持續深化三大核心方向：第一，推動智慧防災與跨域技術整合，加速創新科技落地應用；第二，培育青年防災專業人才，透過實作訓練與經驗傳承厚植產業實力；第三，加強與地方政府、社區組織及國際防災機構的連結，讓臺灣的防災經驗發揮更大影響力。誠摯邀請更多志同道合的夥伴加入我們的行列，攜手為這片土地建構更安全、更具韌性的未來！（請在此處替換為理事長完整 500 字致詞內容）`
+    我是台南市防災士協會理事長侯俊彥。首先，歡迎各位防災士一起加入這個協會，讓我們一起承擔「強韌臺灣」、「全社會防衛韌性」的工作，共同守護家園，廣泛建立社區民眾自助、互助之防災意識，凝聚提升自主防災機制永續運作的目標。同時感謝各位防災士願意奉獻時間、心力與熱忱，表達最崇高的敬意與謝意！
+  我們深知，台灣所面臨的主要災害類型包括地震、颱風、豪雨、土石流、高溫、寒害、乾旱及堰塞湖等天然災害，這些天然災害的腳步從來不曾遠離這塊你我生活的土地上。災害的規模常常超乎意料之外且有時無法事前掌握預測的不確定性。正因為如此，才能凸顯防救災的積極作為就是要秉持「超前佈署」、「防災重於救災、離災優於救災」的原則，匯聚民間的力量，協助地方政府相互支援與合作，及提升救災能量。
+  身為防災士的成員，我們是守護家園的守門員，平時推動家庭、社區和工作場所的防災宣導與準備，當災害發生時，在個人安全無虞下，本於專業技能協助社區初期應變措施、災情查通報、社區避難疏散及收容處所管理、災民照顧等相關事宜。
+  各位敬愛的防災士夥伴們，「災害防救」是一條漫長的道路且各類災害隨時可能在你我身邊發生。在這條路上感謝您的投入參與，我們除了保護自己、家人和社區居民的安全外，更期勉成為社區防災工作的核心參與者(key person)，以降低社區的災害風險及減緩災害的衝擊，我們繼續秉持「專業、熱忱、團結」的精神，互相支持、共同成長，「因為有您」，成為這座美麗城市最堅韌、最溫暖的「防災之盾」！
+理事長 侯俊彥 敬上`
       },
 
       // 2-2 理監事會成員（可自行增減列數）
       boardMembers: [
-        { role: "理事長", names: "王大明" },
-        { role: "常務理事", names: "李小華、陳志強" },
-        { role: "理事", names: "林美玲、張建國、黃雅婷、周子軒、吳宗憲、劉佳蓉" },
-        { role: "常務監事", names: "趙文山" },
-        { role: "監事", names: "孫淑芬、鄭宇哲" },
-        { role: "秘書長", names: "許家豪" }
+        { role: "理事長", names: "侯俊彥" },
+        { role: "常務理事", names: "黃英慈、李心平" },
+        { role: "理事", names: "吳憲宗、郭世文、徐忠明、黃惠珠、陳素華、涂瑞芳" },
+        { role: "常務監事", names: "王上銘" },
+        { role: "監事", names: "莊家銘、鄭伊君" },
       ],
 
       // 2-3 協會章程（Google 雲端 PDF 連結）
       // ▼▼▼【更換章程 PDF 連結】把 Google 雲端硬碟 PDF 分享網址貼在下方雙引號內 ▼▼▼
-      bylawPdfUrl: "https://drive.google.com/",
+      bylawPdfUrl: "https://drive.google.com/file/d/19YKc60DLYrJZQpqwozOmAC9esmEKE_YO/view?usp=sharing",
 
       // 2-4 組織歷史（想新增一筆歷史，只要複製一組 { year: "...", event: "..." }, 貼在下面即可）
       history: [
-        { year: "2026 年 11 月", event: "舉辦「115年度防災韌性與智慧監測技術研討會」，吸引逾百位專家學者參與。" },
-        { year: "2025 年 06 月", event: "推動偏鄉與山區聚落自主防災工作坊，完成 10 處示範社區防災地圖建置。" },
-        { year: "2024 年 03 月", event: "召開第一屆第一次會員大會，正式立案成立協會並選出首屆理監事團隊。" }
+        { year: "2026 年 10 月", event: "舉行115年臺南市防災士交流大會暨防災士協會會員大會" },
+        { year: "2025 年 09 月", event: "舉行防災士協會授權暨114年度交流大會。" },
+        { year: "2025 年 04 月", event: "召開防災士協會成立大會，正式立案成立協會並選出首屆理監事團隊。" }
+        { year: "2025 年 03 月", event: "召開防災士協會籌備會發起人會議，規劃籌備協會事宜。" }
       ]
     },
 
@@ -796,8 +797,8 @@
       // ★ 如果目前沒有活動要顯示「敬請期待」，請把 hasEvent 改成 false；若有活動則改成 true
       upcoming: {
         hasEvent: false, // ◀ 改成 true 就會顯示下方活動資訊；改成 false 就會顯示「敬請期待」
-        tbdTitle: "下一場精彩活動籌備中，敬請期待！",
-        tbdDesc: "本會正積極規劃最新防災技術研討會與實務訓練課程，最新報名資訊將於近期公布，歡迎密切關注本網站與 FB 粉絲專頁。",
+        tbdTitle: "活動籌備中，敬請期待！",
+        tbdDesc: "歡迎密切關注本網站與 FB 粉絲專頁。",
         // 以下為 hasEvent: true 時會顯示的內容：
         date: "2027.03.20",
         title: "116年度春季防災科技與無人機應用論壇",
@@ -809,32 +810,32 @@
       // 3-2 過去活動（固定取前 4 筆：第 1 筆放上方大圖文，第 2~4 筆放下方三欄點擊看文字）
       past: [
         {
-          date: "2026.11.15",
-          title: "115年度防災韌性與智慧監測技術研討會",
+          date: "2026.10.28",
+          title: "115年臺南市防災士交流大會暨防災士協會會員大會",
           // ▼▼▼【更換過去活動圖片 1（上方大圖）】▼▼▼
-          image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
-          description: "本會於成功大學舉辦年度技術研討會，邀集產官學研專家針對極端氣候下之坡地防災、水文監測預警系統及社區韌性營造進行深度交流，現場超過百位會員與實務工作者參與。"
+          image: "https://lh3.googleusercontent.com/d/1Crl_1wB4t_hAtUml62ZbitkG1uCL969R",
+          description: "本次防災士交流大會旨在表揚各區績優防災士，並安排防災士交流分享環節與急救措施訓練回訓課程。"
         },
         {
-          date: "2026.09.20",
-          title: "社區自主防災演練與現地勘查工作坊",
+          date: "2025.09.25",
+          title: "臺南市防災士協會授證暨交流大會",
           // ▼▼▼【更換過去活動圖片 2（下方左圖）】▼▼▼
-          image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80",
-          description: "帶領協會成員實地走訪高風險聚落，協助社區建立疏散避難地圖與災情通報機制，強化第一線應變能量。"
+          image: "https://lh3.googleusercontent.com/d/1Ulyw0xUJHoCwafuzVUSfVj82_77IiO42",
+          description: "本次活動主要為授證典禮及績優防災士表揚，並邀請臺南市長黃偉哲、臺南市消防局專委林謙哲、臺南市政府災防辦吳庭任組長共襄盛舉。"
         },
         {
-          date: "2026.07.08",
-          title: "無人機航拍與三維地形建模實務訓練",
+          date: "2025.04.14",
+          title: "臺南市防災士協會成立大會",
           // ▼▼▼【更換過去活動圖片 3（下方中圖）】▼▼▼
-          image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=700&q=80",
-          description: "針對災後快速勘災需求，開設 UAV 航拍操作與正射影像產製課程，提升會員空間資訊判釋能力。"
+          image: "https://lh3.googleusercontent.com/d/1xglrdUCCbVLxa-VL-IIhIzwvqLSugAcn",
+          description: "本次會議正式立案成立協會，並選出首屆理監事團隊。"
         },
         {
-          date: "2026.05.12",
-          title: "第〇屆第〇次會員大會暨理監事聯席會議",
+          date: "2025.03.07",
+          title: "臺南市防災士協會籌備會發起人會議",
           // ▼▼▼【更換過去活動圖片 4（下方右圖）】▼▼▼
-          image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
-          description: "報告年度會務推展成果與財務決算，並審議下半年跨領域防災技術推廣計畫。"
+          image: "https://lh3.googleusercontent.com/d/14bQfcpEaWpv2TCkuJLTHLTZBpgy5npjZ",
+          description: "邀請各界有志之士，一同討論規劃協會成立事宜"
         }
       ]
     },
@@ -842,37 +843,36 @@
     // ==================== 【4. 入會方法設定】 ====================
     join: {
       // ▼▼▼【更換入會流程說明圖】把您做好的流程圖網址貼在下方雙引號內 ▼▼▼
-      flowImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=80",
+      flowImage: "https://lh3.googleusercontent.com/d/1VJyvyNUcuDs6uJqO63qiWeIQm7nXDdvu",
       // ▼▼▼【更換線上報名 Google 表單連結】▼▼▼
-      googleFormUrl: "https://docs.google.com/forms/",
+      googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdy8lOGG3wqQ1PS_CKSERpd43Ytizmonrp9Y7jUNfbHZMyPgQ/viewform",
       // ▼▼▼【更換入會申請紙本表單 Google PDF 連結】▼▼▼
-      paperPdfUrl: "https://drive.google.com/",
+      paperPdfUrl: "https://drive.google.com/drive/folders/1xnmxh-vUS1gQjDj0w9yUivYpfbOqEKOq?usp=drive_link",
       // 三種會員類型說明
       memberTypes: [
         {
           name: "個人會員",
-          fee: "入會費 NT$ 1,000 / 常年會費 NT$ 1,000",
-          desc: "凡贊同本會宗旨、年滿二十歲，具有防災、工程、環境、空間資訊或相關領域學經歷及熱忱之個人，填具入會申請書並經理事會審查通過後，即成為個人會員。"
+          fee: "入會費新臺幣500元，於會員入會時繳納；常年會費500元。",
+          desc: "凡贊同本會宗旨並具備防災士資格者，填具入會申請書並經理事會審查通過後，即成為個人會員。"
         },
         {
           name: "團體會員",
-          fee: "入會費 NT$ 5,000 / 常年會費 NT$ 5,000",
-          desc: "凡贊同本會宗旨之公私立機構、學術研究單位、工程顧問公司或相關企業團體，填具入會申請書經理事會審查通過後，得派代表 2 至 3 人行使會員權利。"
+          fee: "入會費新臺幣1000元，於會員入會時繳納；常年會費1000元。",
+          desc: "凡贊同本會宗旨之防災士團體，填具入會申請書經理事會審查通過後，得派代表 1 人行使會員權利。"
         },
         {
           name: "贊助會員",
-          fee: "自由贊助或依本會贊助辦法辦理",
-          desc: "凡贊同本會宗旨且對本會會務推展、防災教育推廣或學術研究活動提供經費、設備或資源贊助之個人或團體，經理事會通過後聘為贊助會員。"
+          fee: "入會費新臺幣500元，於會員入會時繳納；常年會費500元。",
+          desc: "凡贊同本會宗旨，填具入會申請書，經理事會通過，並繳納入會費及常年會費後，為贊助會員。"
         }
       ]
     },
 
     // ==================== 【5. 聯絡我們設定】 ====================
     contact: [
-      { label: "協會地址", value: "701 臺南市東區大學路1號（成大防災研究中心相關辦公室）" },
-      { label: "聯絡電話", value: "(06) 275-7575 分機 00000" },
-      { label: "電子信箱", value: "tcaodrv@example.org.tw" },
-      { label: "服務時間", value: "週一至週五 09:00 – 17:00（國定假日休息）" }
+      { label: "協會地址", value: "台南市安平區永華路二段898號5樓" },
+      { label: "聯絡電話", value: "(06)3840251 #651、(06)2975119  #1615" },
+      { label: "電子信箱", value: "tcaodrv@gmail.com" },
     ],
 
     // ==================== 【6. 相關連結設定】 ====================
@@ -882,14 +882,14 @@
         desc: "追蹤本會最新活動花絮、防災新知分享與研討會即時公告。",
         btnText: "前往 FB 粉絲專頁 ↗",
         // ▼▼▼【更換 FB 粉絲專頁連結】▼▼▼
-        url: "https://www.facebook.com/"
+        url: "https://www.facebook.com/people/%E8%87%BA%E5%8D%97%E5%B8%82%E9%98%B2%E7%81%BD%E5%A3%AB%E5%8D%94%E6%9C%83/61575083763566/"
       },
       {
         title: "過往課程與研討會專區",
-        desc: "瀏覽歷年防災技術訓練課程講義、影音紀錄與活動成果彙整。",
+        desc: "瀏覽過往防災技術訓練課程講義",
         btnText: "前往過往課程連結 ↗",
         // ▼▼▼【更換過往課程連結】▼▼▼
-        url: "https://sites.google.com/dprc.ncku.edu.tw/tcaodrv/"
+        url: "https://drive.google.com/file/d/1GGo2l_Mbbn526er2Jz9OY7ahKHl-yX7c/view?usp=sharing"
       }
     ]
   };
