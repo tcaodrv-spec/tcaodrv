@@ -43,23 +43,21 @@
     align-items: center;
     min-height: 68px;
     flex-wrap: wrap;
+   }
+ .brand {
+   display: flex;              /* 讓 Logo 圖片與文字左右並排 */
+   align-items: center;        /* 讓圖片與文字上下垂直置中對齊 */
+   gap: 12px;                  /* 圖片和文字中間留 12 像素的空隙 */
+   font-size: 1.25rem;
+   font-weight: 700;
+   color: #ffffff;
+   text-decoration: none;
   }
-  .brand {
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 0;
-  }
-  .brand-dot {
-    width: 10px;
-    height: 10px;
-    background: #2dd4bf;
-    border-radius: 50%;
+
+  .brand img {
+    height: 38px;               /* 控制 Logo 高度，可依視覺微調為 32px ~ 44px */
+    width: auto;                /* 寬度自動等比例縮放，圖片才不會變形 */
+    border-radius: 4px;         /* 若 Logo 是白底正方形，加一點微圓角會更柔和 */
   }
   nav {
     display: flex;
@@ -606,8 +604,8 @@
   <header>
     <div class="nav-container">
       <div class="brand" onclick="switchTab('home')">
-        <span class="brand-dot"></span>
-        <span id="nav-org-name">臺灣防災與韌性相關協會</span>
+        <img src="https://drive.google.com/file/d/1rMHHLRC28D4zCpJ0yl2m77S2xMP-0Jsr/view?usp=drive_link" alt="協會Logo">
+        <span>臺南市防災士協會</span>
       </div>
       <nav>
         <button class="nav-btn active" data-target="home" onclick="switchTab('home')">首頁</button>
