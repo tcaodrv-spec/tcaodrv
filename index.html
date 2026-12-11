@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺灣防災與韌性相關協會</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #0f172a;      /* 深海軍藍 */
+    --accent: #0d9488;       /* 青綠科技色 */
+    --accent-hover: #0f766e;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+  }
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ================= 頂部導覽列 ================= */
+  header {
+    background: var(--primary);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.15);
+  }
+  .nav-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 68px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    background: #2dd4bf;
+    border-radius: 50%;
+  }
+  nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-bottom: 6px;
+  }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .nav-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .nav-btn.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* ================= 主內容容器 ================= */
+  main {
+    flex: 1;
+    max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .page-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .page-section.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-header {
+    margin-bottom: 26px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .section-header h1 {
+    font-size: 26px;
+    color: var(--primary);
+    border-left: 5px solid var(--accent);
+    padding-left: 14px;
+  }
+  .sub-section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 32px 0 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+
+  /* ================= 1. 首頁（一張大圖 + 一段文字） ================= */
+  .hero-box {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border);
+  }
+  .hero-img-wrap {
+    width: 100%;
+    height: 440px;
+    background: #cbd5e1;
+    position: relative;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-text-wrap {
+    padding: 36px 40px;
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-text-wrap h2 {
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+  .hero-text-wrap p {
+    font-size: 16.5px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+
+  /* ================= 2. 有關協會 ================= */
+  .president-card {
+    display: flex;
+    gap: 32px;
+    background: #fff;
+    padding: 32px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    align-items: flex-start;
+  }
+  .president-photo {
+    flex: 0 0 220px;
+    text-align: center;
+  }
+  .president-photo img {
+    width: 220px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #e2e8f0;
+  }
+  .president-name {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .president-role {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .president-speech {
+    flex: 1;
+    font-size: 15.5px;
+    color: var(--text-main);
+    line-height: 1.85;
+    white-space: pre-line;
+    text-align: justify;
+  }
+
+  /* 理監事名單表格 */
+  .board-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border);
+  }
+  .board-table th, .board-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .board-table th {
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 700;
+    width: 24%;
+  }
+
+  /* 協會章程按鈕卡片 */
+  .bylaw-box {
+    background: #fff;
+    padding: 24px 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* 組織歷史時間軸 */
+  .timeline {
+    border-left: 3px solid var(--accent);
+    margin-left: 14px;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .timeline-item {
+    position: relative;
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-year {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .timeline-text {
+    font-size: 15px;
+    color: var(--text-main);
+  }
+
+  /* ================= 3. 協會活動（即將舉辦 + 過去活動） ================= */
+  .upcoming-box {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px dashed #5eead4;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 36px;
+  }
+  .upcoming-tbd {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .upcoming-tbd .tag {
+    display: inline-block;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .upcoming-tbd h3 {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  /* 沿用原本的過去活動樣式（上 1 大圖文 + 下 3 點擊圖片顯示文字） */
+  .featured-card {
+    display: flex;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    margin-bottom: 24px;
+  }
+  .featured-img-box {
+    flex: 0 0 48%;
+    min-height: 280px;
+    background: #cbd5e1;
+    position: relative;
+  }
+  .featured-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .badge-latest {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .featured-content {
+    flex: 1;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .act-date {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .featured-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .featured-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    white-space: pre-line;
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .sub-card {
+    position: relative;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border);
+    background: var(--primary);
+    user-select: none;
+  }
+  .sub-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .sub-card:hover img { transform: scale(1.04); }
+  .sub-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.6) 70%, transparent 100%);
+    color: #ffffff;
+    padding: 28px 16px 14px;
+    transition: opacity 0.25s ease;
+  }
+  .sub-caption .date { font-size: 12px; color: #5eead4; font-weight: 600; }
+  .sub-caption .title { font-size: 15px; font-weight: 700; margin-top: 2px; line-height: 1.4; }
+  .sub-caption .hint { font-size: 11px; color: #cbd5e1; margin-top: 6px; display: inline-block; }
+
+  .sub-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.93);
+    color: #f8fafc;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    overflow-y: auto;
+  }
+  .sub-card.active .sub-overlay { opacity: 1; pointer-events: auto; }
+  .sub-card.active .sub-caption { opacity: 0; }
+  .overlay-header {
+    font-size: 15px;
+    font-weight: 700;
+    color: #5eead4;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 6px;
+  }
+  .overlay-text { font-size: 13.5px; line-height: 1.6; color: #e2e8f0; flex: 1; }
+  .overlay-close { font-size: 11px; color: #94a3b8; text-align: right; margin-top: 8px; }
+
+  /* ================= 4. 入會方法 ================= */
+  .flow-img-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .flow-img-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .apply-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .member-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .member-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .member-card h3 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .member-card .fee {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    background: #f0fdfa;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .member-card p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ================= 5. 聯絡我們（保留原本格式） ================= */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .contact-card {
+    background: #fff;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .contact-item {
+    margin-bottom: 18px;
+  }
+  .contact-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .contact-value {
+    font-size: 16px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* ================= 6. 相關連結 ================= */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .link-card {
+    background: #fff;
+    padding: 26px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+  .link-card h3 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .link-card p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+  }
+
+  /* ================= 頁尾 ================= */
+  footer {
+    background: var(--primary);
+    color: #94a3b8;
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 13.5px;
+    margin-top: auto;
+  }
+
+  /* ================= 手機版響應式 ================= */
+  @media (max-width: 768px) {
+    .hero-img-wrap { height: 240px; }
+    .hero-text-wrap { padding: 24px 20px; }
+    .president-card { flex-direction: column; align-items: center; text-align: center; }
+    .featured-card { flex-direction: column; }
+    .featured-img-box { min-height: 210px; }
+    .sub-grid, .member-cards, .contact-grid, .links-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchTab('home')">
+        <span class="brand-dot"></span>
+        <span id="nav-org-name">臺灣防災與韌性相關協會</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-target="home" onclick="switchTab('home')">首頁</button>
+        <button class="nav-btn" data-target="about" onclick="switchTab('about')">有關協會</button>
+        <button class="nav-btn" data-target="activities" onclick="switchTab('activities')">協會活動</button>
+        <button class="nav-btn" data-target="join" onclick="switchTab('join')">入會方法</button>
+        <button class="nav-btn" data-target="contact" onclick="switchTab('contact')">聯絡我們</button>
+        <button class="nav-btn" data-target="links" onclick="switchTab('links')">相關連結</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. 首頁 ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-box">
+        <div class="hero-img-wrap">
+          <img id="home-hero-img" src="" alt="協會主視覺大圖">
+        </div>
+        <div class="hero-text-wrap">
+          <h2 id="home-hero-title"></h2>
+          <p id="home-hero-desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 有關協會 ==================== -->
+    <section id="page-about" class="page-section">
+      <div class="section-header"><h1>有關協會</h1></div>
+
+      <!-- 理事長的話 -->
+      <div class="sub-section-title">理事長的話</div>
+      <div class="president-card">
+        <div class="president-photo">
+          <img id="pres-img" src="" alt="理事長照片">
+          <div class="president-name" id="pres-name"></div>
+          <div class="president-role" id="pres-role"></div>
+        </div>
+        <div class="president-speech" id="pres-speech"></div>
+      </div>
+
+      <!-- 理監事會成員 -->
+      <div class="sub-section-title">理監事會成員</div>
+      <table class="board-table">
+        <tbody id="board-tbody"></tbody>
+      </table>
+
+      <!-- 協會章程（Google 雲端 PDF 連結） -->
+      <div class="sub-section-title">協會章程</div>
+      <div class="bylaw-box">
+        <div>
+          <strong style="font-size:17px; color:var(--primary);">本會組織章程全文（PDF 檔案）</strong>
+          <p style="font-size:14px; color:var(--text-muted); margin-top:4px;">點擊右側按鈕將開啟 Google 雲端硬碟檢視或下載完整章程。</p>
+        </div>
+        <a id="bylaw-pdf-link" href="#" target="_blank" rel="noopener" class="btn-primary">📄 檢視協會章程 (Google 雲端 PDF)</a>
+      </div>
+
+      <!-- 組織歷史（可自行新增） -->
+      <div class="sub-section-title">組織歷史沿革</div>
+      <div class="timeline" id="history-timeline"></div>
+    </section>
+
+    <!-- ==================== 3. 協會活動 ==================== -->
+    <section id="page-activities" class="page-section">
+      <div class="section-header"><h1>協會活動</h1></div>
+
+      <!-- 即將舉辦活動 -->
+      <div class="sub-section-title">即將舉辦活動</div>
+      <div class="upcoming-box" id="upcoming-container"></div>
+
+      <!-- 過去活動（保留原本上1下3樣式） -->
+      <div class="sub-section-title">過去活動回顧（點擊下方圖片檢視說明）</div>
+      <div id="featured-container"></div>
+      <div class="sub-grid" id="sub-container"></div>
+    </section>
+
+    <!-- ==================== 4. 入會方法 ==================== -->
+    <section id="page-join" class="page-section">
+      <div class="section-header"><h1>入會方法</h1></div>
+
+      <!-- 入會流程說明圖 -->
+      <div class="sub-section-title">入會申請流程</div>
+      <div class="flow-img-card">
+        <img id="join-flow-img" src="" alt="入會流程說明圖">
+      </div>
+
+      <!-- 線上報名與紙本下載按鈕 -->
+      <div class="apply-actions">
+        <a id="join-google-form" href="#" target="_blank" rel="noopener" class="btn-primary">📝 線上入會報名（Google 表單）</a>
+        <a id="join-paper-pdf" href="#" target="_blank" rel="noopener" class="btn-outline">📥 入會申請紙本表單下載（Google PDF）</a>
+      </div>
+
+      <!-- 三種會員類型介紹 -->
+      <div class="sub-section-title">會員類型說明</div>
+      <div class="member-cards" id="member-types-container"></div>
+    </section>
+
+    <!-- ==================== 5. 聯絡我們 ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="section-header"><h1>聯絡我們</h1></div>
+      <div class="contact-grid">
+        <div class="contact-card" id="contact-info-box"></div>
+        <div class="contact-card" style="display:flex; flex-direction:column; justify-content:center; background:#f0fdfa; border-color:#99f6e4;">
+          <h3 style="color:var(--primary); margin-bottom:10px;">會務諮詢與合作聯繫</h3>
+          <p style="color:var(--text-muted); font-size:15px;">
+            若您對入會申請、學術研討會合作、防災技術諮詢或課程報名有任何疑問，歡迎於上班時間來電或透過電子郵件與本會秘書處聯繫，我們將竭誠為您服務。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 相關連結 ==================== -->
+    <section id="page-links" class="page-section">
+      <div class="section-header"><h1>相關連結</h1></div>
+      <div class="links-grid" id="links-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footer-copy">© 2026 臺灣防災與韌性相關協會 版權所有</span>
+  </footer>
+
+<script>
+  /**
+   * ============================================================================
+   * ★★★【全站資料、文字與圖片修改區】★★★
+   * 說明：
+   * 1. 要更換圖片，請修改各區塊裡的 image: "把網址貼在雙引號內"
+   * 2. Google 雲端硬碟「圖片」網址格式：https://lh3.googleusercontent.com/d/你的檔案ID
+   * 3. Google 雲端硬碟「PDF 連結」：直接貼上雲端硬碟的分享連結即可
+   * 4. 注意：每行結尾的逗號 (,) 不要刪掉！
+   * ============================================================================
+   */
+  const SITE_CONFIG = {
+    orgName: "臺灣防災與韌性相關協會", // ◀ 修改協會名稱
+
+    // ==================== 【1. 首頁設定：一張大圖 + 一段文字】 ====================
+    home: {
+      // ▼▼▼【更換首頁大圖】把首頁橫幅大圖網址貼在下方雙引號內 ▼▼▼
+      heroImage: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
+      heroTitle: "凝聚防災科技能量，打造永續韌性家園",
+      heroDescription: "面對全球氣候變遷與複合式天然災害挑戰，本會匯聚產、官、學、研各界專業人才，致力於推動防災科技研發、智慧監測預警、社區自主防災教育及跨領域實務交流，期許成為提升臺灣社會防災韌性的重要橋樑。"
+    },
+
+    // ==================== 【2. 有關協會設定】 ====================
+    about: {
+      // 2-1 理事長介紹（可貼入約 500 字致詞）
+      president: {
+        // ▼▼▼【更換理事長照片】把理事長大頭照網址貼在下方雙引號內 ▼▼▼
+        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+        name: "王大明 教授",
+        role: "第〇屆 理事長",
+        // ▼▼▼【理事長 500 字的話】直接把 500 字文稿貼在下方雙引號內（換行可直接按 Enter） ▼▼▼
+        speech: `各位會員先進、產官學界夥伴以及關心防災工作的朋友們，大家好：
+
+極端氣候已成為全球共同面對的嚴峻考驗，從短延時強降雨引發的坡地災害、都市淹水，到複合型地震與基礎設施衝擊，每一次災害都在提醒我們「事前減災與整備」遠比事後搶救更為關鍵。本會成立的初衷，正是希望打破學術研究與第一線實務應用之間的藩籬，建立一個開放、專業且具行動力的交流平台。
+
+過去幾年來，感謝全體理監事與會員夥伴的無私奉獻，我們不僅持續舉辦技術研討會與實務工作坊，更深入高風險社區協助建立自主防災機制，將最新的遙測技術、水文預警與空間資訊工具轉化為在地可操作的防災能量。
+
+展望未來，協會將持續深化三大核心方向：第一，推動智慧防災與跨域技術整合，加速創新科技落地應用；第二，培育青年防災專業人才，透過實作訓練與經驗傳承厚植產業實力；第三，加強與地方政府、社區組織及國際防災機構的連結，讓臺灣的防災經驗發揮更大影響力。誠摯邀請更多志同道合的夥伴加入我們的行列，攜手為這片土地建構更安全、更具韌性的未來！（請在此處替換為理事長完整 500 字致詞內容）`
+      },
+
+      // 2-2 理監事會成員（可自行增減列數）
+      boardMembers: [
+        { role: "理事長", names: "王大明" },
+        { role: "常務理事", names: "李小華、陳志強" },
+        { role: "理事", names: "林美玲、張建國、黃雅婷、周子軒、吳宗憲、劉佳蓉" },
+        { role: "常務監事", names: "趙文山" },
+        { role: "監事", names: "孫淑芬、鄭宇哲" },
+        { role: "秘書長", names: "許家豪" }
+      ],
+
+      // 2-3 協會章程（Google 雲端 PDF 連結）
+      // ▼▼▼【更換章程 PDF 連結】把 Google 雲端硬碟 PDF 分享網址貼在下方雙引號內 ▼▼▼
+      bylawPdfUrl: "https://drive.google.com/",
+
+      // 2-4 組織歷史（想新增一筆歷史，只要複製一組 { year: "...", event: "..." }, 貼在下面即可）
+      history: [
+        { year: "2026 年 11 月", event: "舉辦「115年度防災韌性與智慧監測技術研討會」，吸引逾百位專家學者參與。" },
+        { year: "2025 年 06 月", event: "推動偏鄉與山區聚落自主防災工作坊，完成 10 處示範社區防災地圖建置。" },
+        { year: "2024 年 03 月", event: "召開第一屆第一次會員大會，正式立案成立協會並選出首屆理監事團隊。" }
+      ]
+    },
+
+    // ==================== 【3. 協會活動設定】 ====================
+    activities: {
+      // 3-1 即將舉辦活動設定
+      // ★ 如果目前沒有活動要顯示「敬請期待」，請把 hasEvent 改成 false；若有活動則改成 true
+      upcoming: {
+        hasEvent: false, // ◀ 改成 true 就會顯示下方活動資訊；改成 false 就會顯示「敬請期待」
+        tbdTitle: "下一場精彩活動籌備中，敬請期待！",
+        tbdDesc: "本會正積極規劃最新防災技術研討會與實務訓練課程，最新報名資訊將於近期公布，歡迎密切關注本網站與 FB 粉絲專頁。",
+        // 以下為 hasEvent: true 時會顯示的內容：
+        date: "2027.03.20",
+        title: "116年度春季防災科技與無人機應用論壇",
+        // ▼▼▼【更換即將舉辦活動圖片】貼在下方雙引號內 ▼▼▼
+        image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+        description: "活動地點：國立成功大學（詳細議程與報名表單即將開放）。"
+      },
+
+      // 3-2 過去活動（固定取前 4 筆：第 1 筆放上方大圖文，第 2~4 筆放下方三欄點擊看文字）
+      past: [
+        {
+          date: "2026.11.15",
+          title: "115年度防災韌性與智慧監測技術研討會",
+          // ▼▼▼【更換過去活動圖片 1（上方大圖）】▼▼▼
+          image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+          description: "本會於成功大學舉辦年度技術研討會，邀集產官學研專家針對極端氣候下之坡地防災、水文監測預警系統及社區韌性營造進行深度交流，現場超過百位會員與實務工作者參與。"
+        },
+        {
+          date: "2026.09.20",
+          title: "社區自主防災演練與現地勘查工作坊",
+          // ▼▼▼【更換過去活動圖片 2（下方左圖）】▼▼▼
+          image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80",
+          description: "帶領協會成員實地走訪高風險聚落，協助社區建立疏散避難地圖與災情通報機制，強化第一線應變能量。"
+        },
+        {
+          date: "2026.07.08",
+          title: "無人機航拍與三維地形建模實務訓練",
+          // ▼▼▼【更換過去活動圖片 3（下方中圖）】▼▼▼
+          image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=700&q=80",
+          description: "針對災後快速勘災需求，開設 UAV 航拍操作與正射影像產製課程，提升會員空間資訊判釋能力。"
+        },
+        {
+          date: "2026.05.12",
+          title: "第〇屆第〇次會員大會暨理監事聯席會議",
+          // ▼▼▼【更換過去活動圖片 4（下方右圖）】▼▼▼
+          image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
+          description: "報告年度會務推展成果與財務決算，並審議下半年跨領域防災技術推廣計畫。"
+        }
+      ]
+    },
+
+    // ==================== 【4. 入會方法設定】 ====================
+    join: {
+      // ▼▼▼【更換入會流程說明圖】把您做好的流程圖網址貼在下方雙引號內 ▼▼▼
+      flowImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=80",
+      // ▼▼▼【更換線上報名 Google 表單連結】▼▼▼
+      googleFormUrl: "https://docs.google.com/forms/",
+      // ▼▼▼【更換入會申請紙本表單 Google PDF 連結】▼▼▼
+      paperPdfUrl: "https://drive.google.com/",
+      // 三種會員類型說明
+      memberTypes: [
+        {
+          name: "個人會員",
+          fee: "入會費 NT$ 1,000 / 常年會費 NT$ 1,000",
+          desc: "凡贊同本會宗旨、年滿二十歲，具有防災、工程、環境、空間資訊或相關領域學經歷及熱忱之個人，填具入會申請書並經理事會審查通過後，即成為個人會員。"
+        },
+        {
+          name: "團體會員",
+          fee: "入會費 NT$ 5,000 / 常年會費 NT$ 5,000",
+          desc: "凡贊同本會宗旨之公私立機構、學術研究單位、工程顧問公司或相關企業團體，填具入會申請書經理事會審查通過後，得派代表 2 至 3 人行使會員權利。"
+        },
+        {
+          name: "贊助會員",
+          fee: "自由贊助或依本會贊助辦法辦理",
+          desc: "凡贊同本會宗旨且對本會會務推展、防災教育推廣或學術研究活動提供經費、設備或資源贊助之個人或團體，經理事會通過後聘為贊助會員。"
+        }
+      ]
+    },
+
+    // ==================== 【5. 聯絡我們設定】 ====================
+    contact: [
+      { label: "協會地址", value: "701 臺南市東區大學路1號（成大防災研究中心相關辦公室）" },
+      { label: "聯絡電話", value: "(06) 275-7575 分機 00000" },
+      { label: "電子信箱", value: "tcaodrv@example.org.tw" },
+      { label: "服務時間", value: "週一至週五 09:00 – 17:00（國定假日休息）" }
+    ],
+
+    // ==================== 【6. 相關連結設定】 ====================
+    links: [
+      {
+        title: "Facebook 官方粉絲專頁",
+        desc: "追蹤本會最新活動花絮、防災新知分享與研討會即時公告。",
+        btnText: "前往 FB 粉絲專頁 ↗",
+        // ▼▼▼【更換 FB 粉絲專頁連結】▼▼▼
+        url: "https://www.facebook.com/"
+      },
+      {
+        title: "過往課程與研討會專區",
+        desc: "瀏覽歷年防災技術訓練課程講義、影音紀錄與活動成果彙整。",
+        btnText: "前往過往課程連結 ↗",
+        // ▼▼▼【更換過往課程連結】▼▼▼
+        url: "https://sites.google.com/dprc.ncku.edu.tw/tcaodrv/"
+      }
+    ]
+  };
+  /** =======================【修改區到此結束，下方程式碼請勿更動】======================= */
+
+  // 導覽列分頁切換功能
+  function switchTab(tabId) {
+    document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+    document.getElementById("page-" + tabId).classList.add("active");
+    document.querySelector(`.nav-btn[data-target="${tabId}"]`).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // 1. 渲染首頁
+  document.getElementById("nav-org-name").textContent = SITE_CONFIG.orgName;
+  document.getElementById("home-hero-img").src = SITE_CONFIG.home.heroImage;
+  document.getElementById("home-hero-title").textContent = SITE_CONFIG.home.heroTitle;
+  document.getElementById("home-hero-desc").textContent = SITE_CONFIG.home.heroDescription;
+
+  // 2. 渲染有關協會
+  document.getElementById("pres-img").src = SITE_CONFIG.about.president.image;
+  document.getElementById("pres-name").textContent = SITE_CONFIG.about.president.name;
+  document.getElementById("pres-role").textContent = SITE_CONFIG.about.president.role;
+  document.getElementById("pres-speech").textContent = SITE_CONFIG.about.president.speech;
+
+  document.getElementById("board-tbody").innerHTML = SITE_CONFIG.about.boardMembers
+    .map(m => `<tr><th>${m.role}</th><td>${m.names}</td></tr>`).join("");
+
+  document.getElementById("bylaw-pdf-link").href = SITE_CONFIG.about.bylawPdfUrl;
+
+  document.getElementById("history-timeline").innerHTML = SITE_CONFIG.about.history
+    .map(h => `
+      <div class="timeline-item">
+        <div class="timeline-year">${h.year}</div>
+        <div class="timeline-text">${h.event}</div>
+      </div>
+    `).join("");
+
+  // 3. 渲染協會活動（即將舉辦 + 過去活動）
+  const up = SITE_CONFIG.activities.upcoming;
+  const upBox = document.getElementById("upcoming-container");
+  if (up.hasEvent) {
+    upBox.innerHTML = `
+      <div class="featured-card" style="margin-bottom:0; border:none; box-shadow:none; background:transparent;">
+        <div class="featured-img-box">
+          <span class="badge-latest" style="background:#d97706;">報名預告</span>
+          <img src="${up.image}" alt="${up.title}">
+        </div>
+        <div class="featured-content">
+          <div class="act-date">${up.date}</div>
+          <h2 class="featured-title">${up.title}</h2>
+          <p class="featured-desc">${up.description}</p>
+        </div>
+      </div>
+    `;
+  } else {
+    upBox.innerHTML = `
+      <div class="upcoming-tbd">
+        <span class="tag">敬請期待 Coming Soon</span>
+        <h3>${up.tbdTitle}</h3>
+        <p style="color:var(--text-muted); max-width:640px; margin:0 auto;">${up.tbdDesc}</p>
+      </div>
+    `;
+  }
+
+  const pastList = SITE_CONFIG.activities.past;
+  const latest = pastList[0];
+  document.getElementById("featured-container").innerHTML = `
+    <div class="featured-card">
+      <div class="featured-img-box">
+        <span class="badge-latest">最新回顧</span>
+        <img src="${latest.image}" alt="${latest.title}">
+      </div>
+      <div class="featured-content">
+        <div class="act-date">${latest.date}</div>
+        <h2 class="featured-title">${latest.title}</h2>
+        <p class="featured-desc">${latest.description}</p>
+      </div>
+    </div>
+  `;
+
+  const subContainer = document.getElementById("sub-container");
+  pastList.slice(1, 4).forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "sub-card";
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.title}">
+      <div class="sub-caption">
+        <div class="date">${item.date}</div>
+        <div class="title">${item.title}</div>
+        <div class="hint">點擊圖片查看內容 ▸</div>
+      </div>
+      <div class="sub-overlay">
+        <div>
+          <div class="overlay-header">${item.title}</div>
+          <div class="overlay-text">${item.description}</div>
+        </div>
+        <div class="overlay-close">✕ 再次點擊收合文字</div>
+      </div>
+    `;
+    card.addEventListener("click", () => card.classList.toggle("active"));
+    subContainer.appendChild(card);
+  });
+
+  // 4. 渲染入會方法
+  document.getElementById("join-flow-img").src = SITE_CONFIG.join.flowImage;
+  document.getElementById("join-google-form").href = SITE_CONFIG.join.googleFormUrl;
+  document.getElementById("join-paper-pdf").href = SITE_CONFIG.join.paperPdfUrl;
+  document.getElementById("member-types-container").innerHTML = SITE_CONFIG.join.memberTypes
+    .map(t => `
+      <div class="member-card">
+        <h3>${t.name}</h3>
+        <div class="fee">${t.fee}</div>
+        <p>${t.desc}</p>
+      </div>
+    `).join("");
+
+  // 5. 渲染聯絡我們
+  document.getElementById("contact-info-box").innerHTML = SITE_CONFIG.contact
+    .map(c => `
+      <div class="contact-item">
+        <div class="contact-label">${c.label}</div>
+        <div class="contact-value">${c.value}</div>
+      </div>
+    `).join("");
+
+  // 6. 渲染相關連結
+  document.getElementById("links-container").innerHTML = SITE_CONFIG.links
+    .map(l => `
+      <div class="link-card">
+        <div>
+          <h3>${l.title}</h3>
+          <p>${l.desc}</p>
+        </div>
+        <div>
+          <a href="${l.url}" target="_blank" rel="noopener" class="btn-primary">${l.btnText}</a>
+        </div>
+      </div>
+    `).join("");
+</script>
+</body>
+</html>
